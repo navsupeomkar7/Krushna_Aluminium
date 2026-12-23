@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krushna Aluminium | Sliding Windows, Welding and Fabrication</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#1d2b36;--alu:#c9d1d6;--spark:#f28c28}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Barlow,Arial,sans-serif;background:#eef3f7;color:var(--steel);line-height:1.6}
+h1,h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.1}
+h1{font-size:clamp(2.5rem,7vw,4.5rem)}
+h2{font-size:2.2rem;margin-bottom:24px;text-align:center}
+h2::after{content:"";display:block;width:70px;height:5px;background:var(--spark);margin:10px auto 0}
+header{background:var(--steel);color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 6%;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+header a{color:#fff;text-decoration:none;margin-left:18px}
+header a:hover{color:var(--spark)}
+header strong{font-size:1.3rem;border-left:6px solid var(--spark);padding-left:10px}
+section{padding:60px 6%;scroll-margin-top:60px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center;background:linear-gradient(135deg,#0f2233,#1f4e6b);color:#fff;min-height:85vh}
+.btn{display:inline-block;background:var(--spark);color:var(--steel);border:0;border-radius:40px;padding:12px 24px;font:600 1rem Barlow,Arial,sans-serif;text-decoration:none;cursor:pointer;margin-top:20px;box-shadow:0 8px 20px rgba(242,140,40,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.window{position:relative;height:320px;border:12px solid var(--alu);outline:2px solid #8a969e;overflow:hidden;background:radial-gradient(circle at 75% 25%,#ffd66b 0 30px,transparent 32px),linear-gradient(transparent 68%,#3f8f5f 68%),linear-gradient(#5cb8ea,#d9f3ff);box-shadow:0 25px 50px rgba(0,0,0,.45)}
+.pane{position:absolute;top:0;bottom:0;width:52%;border:8px solid var(--alu);background:linear-gradient(115deg,rgba(255,255,255,.45),rgba(159,208,224,.25) 40%,rgba(255,255,255,.35) 55%,rgba(159,208,224,.2));transition:transform .5s}
+.pane.right{right:0}
+.pane.left{left:0}
+.window.open .left{transform:translateX(85%)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.services div{background:#fff;border-top:6px solid var(--spark);border-radius:12px;padding:26px;box-shadow:0 8px 24px rgba(29,43,54,.12);transition:transform .25s}
+.services div:hover{transform:translateY(-8px)}
+.services span{font-size:2.4rem}
+.dark{background:linear-gradient(135deg,#1d2b36,#0f2233);color:#fff}
+.dark ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:s}
+.dark li{counter-increment:s;background:rgba(255,255,255,.08);border-radius:12px;padding:22px}
+.dark li::before{content:counter(s);display:block;font-size:2.2rem;font-weight:700;color:var(--spark)}
+form{display:grid;gap:12px;margin:auto;max-width:520px;background:#fff;padding:28px;border-radius:16px;box-shadow:0 15px 40px rgba(29,43,54,.15)}
+input,select,textarea{padding:12px;font:inherit;border:1px solid var(--alu);border-radius:8px;width:100%}
+.info{text-align:center;margin-top:24px}
+.map{max-width:900px;margin:32px auto 0;text-align:center}
+.map iframe{width:100%;height:350px;border:0;border-radius:16px}
+footer{text-align:center;padding:20px;background:var(--steel);color:#fff}
+:focus-visible{outline:3px solid var(--spark)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <strong>Krushna Aluminium</strong>
+  <nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Sliding windows made to fit your wall</h1>
+    <p>Aluminium windows, welding and fabrication work for homes, shops and offices.</p>
+    <a class="btn" href="#contact">Get a free quote</a>
+  </div>
+  <div>
+    <div class="window" id="window">
+      <div class="pane right"></div>
+      <div class="pane left"></div>
+    </div>
+    <button class="btn" id="slide" type="button">Slide window open</button>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Our services</h2>
+  <div class="services">
+    <div><span>🪟</span><h3>Sliding windows</h3><p>2-track and 3-track aluminium windows with clear or tinted glass and mosquito mesh.</p></div>
+    <div><span>🚪</span><h3>Aluminium doors and partitions</h3><p>Doors, office cabins and shop fronts built to your measurements.</p></div>
+    <div><span>🔥</span><h3>Welding work</h3><p>Gates, window grills, railings and repair jobs.</p></div>
+    <div><span>🏗️</span><h3>Fabrication work</h3><p>Sheds, staircases, steel frames and custom metal structures.</p></div>
+  </div>
+</section>
+
+<section class="dark" id="about">
+  <h2>How we work</h2>
+  <ol>
+    <li>We visit your site and take measurements.</li>
+    <li>We give you a clear price before starting.</li>
+    <li>We build in our workshop.</li>
+    <li>We install and check every fitting.</li>
+  </ol>
+</section>
+
+<section id="contact">
+  <h2>Ask for a quote</h2>
+  <form id="quote">
+    <input id="name" placeholder="Your name" aria-label="Your name" required>
+    <input id="mobile" type="tel" placeholder="10-digit mobile number" aria-label="Mobile number" pattern="[0-9]{10}" required>
+    <select id="service" aria-label="Service">
+      <option>Sliding windows</option>
+      <option>Aluminium doors and partitions</option>
+      <option>Welding work</option>
+      <option>Fabrication work</option>
+    </select>
+    <textarea id="details" rows="4" placeholder="Size and details of the work" aria-label="Details"></textarea>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+
+  <p class="info">
+    Phone: <a href="tel:+919850499048">+91 9850499048</a><br>
+    Address: Walhekar Wadi Rd, Shiv Prasad Colony, Sector No. 33, Chinchwad, Pimpri-Chinchwad, Maharashtra 411033
+  </p>
+
+  <div class="map">
+    <iframe title="Krushna Aluminium on Google Maps" loading="lazy"
+      src="https://maps.google.com/maps?q=Krushna%20Aluminium%2C%20Walhekar%20Wadi%20Rd%2C%20Chinchwad%2C%20411033&z=16&output=embed"></iframe>
+    <a class="btn" href="https://share.google/6xcmCAXwF3sFCGACD" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Krushna Aluminium</footer>
+
+<script>
+const WHATSAPP = "919850499048";
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+
+$("slide").addEventListener("click", () => {
+  const open = $("window").classList.toggle("open");
+  $("slide").textContent = open ? "Slide window closed" : "Slide window open";
+});
+
+$("quote").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = `Hello Krushna Aluminium,
+Name: ${$("name").value}
+Mobile: ${$("mobile").value}
+Service: ${$("service").value}
+Details: ${$("details").value}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+});
+</script>
+</body>
+</html>
